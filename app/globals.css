@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------- *
+ *  PROOF. brand system
+ *  Direction 1 (Proof master) — black + cream + mint ripple + coral
+ *  Direction 2 (Proof of Privacy) — light green + cream + black + coral
+ * ---------------------------------------------------------------- */
+
+:root {
+  /* Master palette */
+  --proof-black: #000000;
+  --proof-cream: #efeae0;
+  --proof-white: #ffffff;
+  --proof-blue: #6b85a4;
+  --proof-green: #9cc6bd;
+  --proof-light-green: #d8ece4;
+  --proof-coral: #e860a8;
+
+  /* Direction 1 (master) tokens */
+  --bg: var(--proof-black);
+  --fg: var(--proof-cream);
+  --muted: rgba(239, 234, 224, 0.6);
+  --accent: var(--proof-coral);
+  --surface: #0c0c0c;
+  --border: rgba(239, 234, 224, 0.12);
+}
+
+[data-theme="privacy"] {
+  /* Direction 2 (Proof of Privacy) tokens — light, minimal */
+  --bg: var(--proof-cream);
+  --fg: var(--proof-black);
+  --muted: rgba(0, 0, 0, 0.6);
+  --accent: var(--proof-coral);
+  --surface: var(--proof-light-green);
+  --border: rgba(0, 0, 0, 0.1);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+
+  --color-proof-black: var(--proof-black);
+  --color-proof-cream: var(--proof-cream);
+  --color-proof-white: var(--proof-white);
+  --color-proof-blue: var(--proof-blue);
+  --color-proof-green: var(--proof-green);
+  --color-proof-light-green: var(--proof-light-green);
+  --color-proof-coral: var(--proof-coral);
+
+  --font-display: var(--font-poppins);
+  --font-mono: var(--font-jetbrains);
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The ripple — a soft mint radial gradient */
+.proof-ripple {
+  background:
+    radial-gradient(
+      ellipse at 70% 50%,
+      #c9e4d8 0%,
+      #b3d6c8 18%,
+      #94c2b3 34%,
+      rgba(120, 168, 156, 0.7) 50%,
+      rgba(60, 100, 90, 0.35) 68%,
+      transparent 85%
+    );
+  filter: blur(0.5px);
+}
+
+.proof-ripple-light {
+  background:
+    radial-gradient(
+      ellipse at 50% 50%,
+      #ffffff 0%,
+      #e8f3ee 25%,
+      #d4ebe1 55%,
+      #b8d9cd 80%,
+      #94c2b3 100%
+    );
+}
+
+/* Concentric arc ripples (mimics the brand motif) */
+.proof-arcs {
+  background-image:
+    radial-gradient(circle at 20% 50%, transparent 38%, rgba(255, 255, 255, 0.18) 39%, transparent 40%),
+    radial-gradient(circle at 20% 50%, transparent 50%, rgba(255, 255, 255, 0.15) 51%, transparent 52%),
+    radial-gradient(circle at 20% 50%, transparent 62%, rgba(255, 255, 255, 0.12) 63%, transparent 64%),
+    radial-gradient(circle at 20% 50%, transparent 74%, rgba(255, 255, 255, 0.09) 75%, transparent 76%),
+    linear-gradient(135deg, #9cc6bd 0%, #c9e4d8 100%);
+}
+
+/* Animated ripple for the hero dot */
+@keyframes ripple-out {
+  0% { transform: scale(0.4); opacity: 0.9; }
+  100% { transform: scale(3.4); opacity: 0; }
+}
+.ripple-ring {
+  animation: ripple-out 3.6s ease-out infinite;
+}
+.ripple-ring-delay-1 { animation-delay: 1.2s; }
+.ripple-ring-delay-2 { animation-delay: 2.4s; }
+
+/* Selection */
+::selection {
+  background: var(--proof-coral);
+  color: var(--proof-white);
+}
+
+/* Marquee */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
